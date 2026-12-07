@@ -1,0 +1,20 @@
+{
+  "name": "merugu-global-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Merugu Global brand website (products, live pricing, sign-up links) and the owner dashboard for both SaaS products.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node scripts/demo.js",
+    "dev": "node --watch server.js",
+    "test": "node --test \"test/*.test.js\"",
+    "owner:setup": "node scripts/setup-owner.js"
+  },
+  "dependencies": {
+    "express": "4.22.3"
+  }
+}

@@ -1,0 +1,38 @@
+# Merugu Global brand website + owner dashboard (one small Node web service).
+services:
+  - type: web
+    name: merugu-global
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: SITE_URL
+        sync: false # e.g. https://www.meruguglobal.com
+      - key: HOSPITAL_APP_URL
+        sync: false
+      - key: HOSPITAL_API_URL
+        sync: false
+      - key: MATRIMONY_APP_URL
+        sync: false
+      - key: MATRIMONY_API_URL
+        sync: false
+      # From `npm run owner:setup -- you@example.com`
+      - key: OWNER_EMAIL
+        sync: false
+      - key: OWNER_PASSWORD_HASH
+        sync: false
+      - key: OWNER_TOTP_SECRET
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: HOSPITAL_CONSOLE_KEY
+        sync: false # same value as OWNER_CONSOLE_KEY on hms-backend
+      - key: MATRIMONY_CONSOLE_KEY
+        sync: false # same value as OWNER_CONSOLE_KEY on the matrimonial backend

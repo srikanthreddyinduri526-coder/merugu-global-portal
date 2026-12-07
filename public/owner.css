@@ -1,0 +1,74 @@
+/* Owner dashboard: dense, sans-serif, tabular figures. Product colours as on the website. */
+body.owner { background: var(--mist); font-size: 0.95rem; }
+.owner h1 { font-size: 1.7rem; margin: 0; }
+.owner h2 { font-family: var(--sans); font-size: 1.05rem; font-weight: 700; margin: 0 0 0.6rem; }
+.logout { margin: 0; }
+
+.login { width: min(26rem, 100% - 2rem); margin: 4rem auto; background: var(--paper); padding: 2rem; border: 1px solid var(--line); border-top: 6px solid var(--navy); }
+.login form { display: grid; gap: 0.35rem; }
+.login label { font-weight: 600; margin-top: 0.6rem; }
+.login input, dialog input, .filters input, .filters select {
+  font: inherit; padding: 0.55rem 0.65rem; border: 1px solid #a9b5c6; border-radius: 4px; background: #fff; color: var(--ink);
+}
+.login button { margin-top: 1.2rem; }
+.form-error { color: var(--danger); font-weight: 600; }
+
+.dash { padding: 1.5rem 0 3rem; }
+.dash-head { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.dash-updated { color: var(--muted); margin: 0; }
+.notice { background: #fff4e5; border-left: 5px solid var(--matrimony-deep); padding: 0.7rem 1rem; margin-bottom: 0.75rem; }
+.notice-error { background: #fdecea; border-left-color: var(--danger); }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); padding: 1px 0 0 1px; margin-bottom: 1.25rem; }
+.kpi { background: var(--paper); padding: 0.9rem 1rem; border: 1px solid var(--line); margin: -1px 0 0 -1px; }
+.kpi:first-child { border-top: 4px solid var(--navy); }
+.kpi-value { font-size: 1.65rem; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.kpi-label { color: var(--muted); }
+.kpi-split { display: flex; gap: 0.75rem; font-size: 0.85rem; font-variant-numeric: tabular-nums; margin-top: 0.2rem; }
+
+.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.panel { background: var(--paper); border: 1px solid var(--line); padding: 1rem 1.1rem; margin-bottom: 1.25rem; min-width: 0; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.panel-head h2 { margin: 0; }
+.panel-note { color: var(--muted); margin: -0.4rem 0 0.6rem; }
+.filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.empty { color: var(--muted); margin: 0.25rem 0; }
+
+.table-wrap { overflow-x: auto; }
+.data { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.data th, .data td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.data th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.data td.num, .data th.num { text-align: right; }
+.data tr:last-child td { border-bottom: 0; }
+.sub { color: var(--muted); font-size: 0.85rem; }
+.actions { white-space: nowrap; }
+.actions button { font: 600 0.85rem var(--sans); background: none; border: 1px solid var(--line); border-radius: 4px; padding: 0.25rem 0.55rem; cursor: pointer; color: var(--navy); }
+.actions button:hover { border-color: var(--navy); }
+.actions button.danger { color: var(--danger); }
+
+.chip { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 0.05rem 0.45rem; border-radius: 3px; white-space: nowrap; }
+.chip-hospital { background: var(--hospital-tint); color: var(--hospital-deep); border-left: 4px solid var(--hospital); }
+.chip-matrimony { background: var(--matrimony-tint); color: var(--matrimony-deep); border-left: 4px solid var(--matrimony); }
+.state { font-weight: 700; font-size: 0.85rem; }
+.state-ACTIVE { color: #11703b; }
+.state-TRIAL { color: #1d5fa8; }
+.state-PAST_DUE { color: var(--matrimony-deep); }
+.state-EXPIRED, .state-SUSPENDED, .state-CANCELLED { color: var(--danger); }
+.state-NONE { color: var(--muted); }
+
+.bar { height: 0.55rem; background: var(--mist); min-width: 6rem; }
+.bar span { display: block; height: 100%; }
+.bar-hospital span { background: var(--hospital); }
+.bar-matrimony span { background: var(--matrimony); }
+
+dialog { border: 1px solid var(--line); border-top: 6px solid var(--navy); padding: 1.5rem; width: min(30rem, 100% - 2rem); }
+dialog::backdrop { background: rgba(19, 40, 74, 0.45); }
+dialog form { display: grid; gap: 0.4rem; }
+dialog label { font-weight: 600; margin-top: 0.5rem; }
+dialog h2 { font-family: var(--serif); font-size: 1.4rem; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1rem; }
+
+@media (max-width: 900px) {
+  .dash-grid { grid-template-columns: 1fr; }
+}
+.data td.nowrap { white-space: nowrap; }

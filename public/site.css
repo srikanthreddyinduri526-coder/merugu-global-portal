@@ -1,0 +1,139 @@
+/* Merugu Global. Navy is the company; teal is the hospital product, marigold the matrimonial product.
+   Product colours mean the same thing everywhere (site and owner dashboard). */
+:root {
+  --navy: #1b365d;
+  --navy-deep: #13284a;
+  --ink: #1f2c3d;
+  --muted: #586579;
+  --line: #d5dce6;
+  --mist: #f2f5f9;
+  --paper: #ffffff;
+  --hospital: #0e7466;
+  --hospital-deep: #0a5a4f;
+  --hospital-tint: #e4f2ef;
+  --matrimony: #e2a11b;
+  --matrimony-deep: #8a5a00;
+  --matrimony-tint: #fbf0d9;
+  --danger: #b42318;
+  --serif: "Palatino Linotype", "Book Antiqua", Palatino, "URW Palladio L", "P052", Georgia, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif;
+  --measure: 68ch;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+img { max-width: 100%; }
+a { color: var(--navy); text-underline-offset: 0.18em; }
+a:hover { color: var(--navy-deep); }
+:focus-visible { outline: 3px solid #4c8ed9; outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; color: var(--navy); line-height: 1.15; margin: 0 0 0.5em; }
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+p { margin: 0 0 1em; }
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.wrap-wide { width: min(1400px, 100% - 2rem); margin-inline: auto; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--paper); padding: 0.5rem 1rem; z-index: 10; }
+.skip:focus { left: 1rem; }
+
+/* Header */
+.site-header { background: var(--navy); color: #fff; }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 0.9rem 0; flex-wrap: wrap; }
+.brand { color: #fff; text-decoration: none; display: grid; line-height: 1.1; }
+.brand:hover { color: #fff; }
+.brand-name { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; letter-spacing: 0.04em; }
+.brand-tagline { font-size: 0.8rem; color: #c3d0e2; letter-spacing: 0.02em; }
+.site-nav { display: flex; gap: 0.25rem 1.4rem; flex-wrap: wrap; }
+.site-nav a { color: #e6edf6; text-decoration: none; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
+.site-nav a:hover { color: #fff; border-bottom-color: #8ea9cf; }
+.site-nav a[aria-current="page"] { color: #fff; border-bottom-color: #fff; }
+
+/* Hero and the two product "doors" */
+.hero { padding: clamp(2.5rem, 7vw, 5.5rem) 0 2rem; }
+.hero h1 { max-width: 18ch; }
+.hero-lede { font-size: 1.2rem; color: var(--muted); max-width: var(--measure); }
+.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--line); margin-bottom: clamp(3rem, 8vw, 5rem); }
+.door { padding: clamp(1.5rem, 4vw, 2.75rem); border-top: 10px solid; display: flex; flex-direction: column; }
+.door + .door { border-left: 1px solid var(--line); }
+.door-hospital { border-top-color: var(--hospital); background: linear-gradient(var(--hospital-tint), var(--paper) 55%); }
+.door-matrimony { border-top-color: var(--matrimony); background: linear-gradient(var(--matrimony-tint), var(--paper) 55%); }
+.door h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.door-audience { font-size: 0.95rem; color: var(--muted); margin-bottom: 0.4rem; }
+.door-summary { max-width: 46ch; }
+.door-price { font-family: var(--serif); font-size: 1.45rem; color: var(--navy); margin: auto 0 0.1rem; padding-top: 1rem; }
+.door-trial { color: var(--muted); margin-bottom: 1.25rem; }
+.door-actions { display: flex; gap: 1rem 1.5rem; align-items: center; flex-wrap: wrap; }
+
+/* Buttons */
+.button {
+  display: inline-block; padding: 0.7rem 1.25rem; border-radius: 4px; border: 0; cursor: pointer;
+  font: 600 1rem/1.2 var(--sans); text-decoration: none; color: #fff; background: var(--navy);
+}
+.button:hover { color: #fff; filter: brightness(1.08); }
+.button-hospital { background: var(--hospital); }
+.button-matrimony { background: var(--matrimony); color: #2b1d00; }
+.button-matrimony:hover { color: #2b1d00; }
+.button-navy { background: var(--navy); }
+.button-quiet { background: none; border: 0; padding: 0.4rem 0; font: 600 1rem var(--sans); color: var(--navy); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.button-quiet.on-dark { color: #fff; }
+
+/* Sections */
+main > section { margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.band { background: var(--mist); padding: clamp(1.75rem, 4vw, 2.75rem); border-left: 6px solid var(--navy); }
+.steps { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.9rem; max-width: var(--measure); }
+.steps li::marker { font-family: var(--serif); font-weight: 600; color: var(--navy); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.75rem 2.5rem; margin: 0; }
+.facts div { border-top: 2px solid var(--line); padding-top: 0.8rem; }
+.facts-hospital div { border-top-color: var(--hospital); }
+.facts-matrimony div { border-top-color: var(--matrimony); }
+.facts dt { font-weight: 700; color: var(--navy); margin-bottom: 0.25rem; }
+.facts dd { margin: 0; color: var(--muted); }
+.page-intro { padding-top: clamp(2.5rem, 6vw, 4rem); }
+
+.product-hero { padding: clamp(2.5rem, 6vw, 4.5rem) 0; margin-bottom: clamp(2rem, 5vw, 3.5rem); border-bottom: 1px solid var(--line); }
+.product-hero-hospital { background: var(--hospital-tint); border-top: 10px solid var(--hospital); }
+.product-hero-matrimony { background: var(--matrimony-tint); border-top: 10px solid var(--matrimony); }
+.product-hero .hero-lede { color: var(--ink); }
+
+/* Pricing tables */
+.table-scroll { overflow-x: auto; }
+.pricing { width: 100%; border-collapse: collapse; min-width: 44rem; }
+.pricing caption { text-align: left; color: var(--muted); padding-bottom: 0.6rem; }
+.pricing th, .pricing td { padding: 0.75rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.pricing thead th { font-family: var(--serif); font-size: 1.3rem; color: var(--navy); border-bottom-width: 3px; }
+.pricing-hospital thead th { border-bottom-color: var(--hospital); }
+.pricing-matrimony thead th { border-bottom-color: var(--matrimony); }
+.pricing tbody th { font-weight: 600; color: var(--muted); width: 9rem; }
+.price-row .amount { font-family: var(--serif); font-size: 1.5rem; color: var(--navy); font-weight: 600; }
+.plan-desc { color: var(--muted); font-size: 0.95rem; }
+.cta-row td, .cta-row th { border-bottom: 0; padding-top: 1rem; }
+.fine-print { color: var(--muted); font-size: 0.95rem; margin-top: 0.75rem; }
+
+.contact-list { display: grid; gap: 1.25rem; margin: 1.5rem 0 0; }
+.contact-list dt { color: var(--muted); font-size: 0.95rem; }
+.contact-list dd { margin: 0; font-size: 1.3rem; font-family: var(--serif); }
+
+/* Footer */
+.site-footer { background: var(--navy-deep); color: #c9d4e4; padding: 2.5rem 0 1.5rem; margin-top: 2rem; font-size: 0.95rem; }
+.site-footer a { color: #fff; }
+.footer-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; }
+.footer-row p { margin: 0 0 0.35rem; }
+.footer-brand { font-family: var(--serif); font-size: 1.25rem; color: #fff; }
+.footer-legal { border-top: 1px solid #2c4468; margin-top: 1.5rem; padding-top: 1rem; font-size: 0.85rem; }
+
+@media (max-width: 760px) {
+  .doors { grid-template-columns: 1fr; }
+  .door + .door { border-left: 0; border-top-width: 10px; }
+  .header-row { padding: 0.75rem 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
